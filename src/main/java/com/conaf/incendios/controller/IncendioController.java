@@ -28,4 +28,11 @@ public class IncendioController {
         Incendio nuevoIncendio = incendioRepository.save(incendio);
         return ResponseEntity.ok(nuevoIncendio);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Incendio> getIncendioById(@PathVariable Long id) {
+        return incendioRepository.findById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }
